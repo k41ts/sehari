@@ -23,8 +23,10 @@ form.addEventListener('change', () => { $('#galat').hidden = true; });
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const u = form.querySelector('input:checked')?.value;
-  if (!u) { $('#galat').hidden = false; $('input:enabled', form).focus(); return; }
-  tas.tambah(p.id, u); bukaTas();
+  if (!u) { $('#galat').hidden = false; $('input:enabled', form).focus(); if (!tenang) gsap.fromTo('.ukuran', { x: 0 }, { keyframes: { x: [0, -8, 7, -4, 0] }, duration: 0.32, clearProps: 'x' }); return; }
+  tas.tambah(p.id, u);
+  const g = $('.galeri'), n = g.scrollWidth > g.clientWidth + 4 ? Math.round(g.scrollLeft / g.clientWidth) : 0;
+  terbangKeTas($$('img', g)[n]);
 });
 if (!tenang) gsap.from('.info > *', { y: 14, autoAlpha: 0, stagger: 0.05, duration: 0.6, clearProps: 'all' });
 munculkan('.galeri li:not(:first-child), .grid .kartu');

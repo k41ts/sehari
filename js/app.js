@@ -21,6 +21,16 @@ const kartu = (p, sizes = '(min-width: 900px) 25vw, 50vw') => `<article class="k
     <span class="kartu-nama">${p.nama}</span><span class="kartu-warna">${p.warna}</span><span class="kartu-harga">${rp(p.harga)}</span>
   </a></article>`;
 
+/* harga berputar dari angka lama ke angka baru */
+const angka = {};
+function putar(kunci, el, n, tulis = rp) {
+  const awal = angka[kunci] ?? n;
+  gsap.killTweensOf(angka, kunci); angka[kunci] = n;
+  if (tenang || awal === n) { el.textContent = tulis(n); return; }
+  angka[kunci] = awal; el.textContent = tulis(awal);
+  gsap.to(angka, { [kunci]: n, duration: 0.45, ease: 'power3.out', onUpdate: () => { el.textContent = tulis(Math.round(angka[kunci])); }, onComplete: () => { angka[kunci] = n; el.textContent = tulis(n); } });
+}
+
 /* ---------- keranjang ---------- */
 const tas = {
   isi: simpan.baca('tas', []).filter((b) => cari(b.id)),
@@ -51,10 +61,33 @@ function gambarTas() {
     ? '<p>Tas kamu masih kosong.</p><a class="tombol" href="koleksi.html">Belanja sekarang</a>'
     : `<ul>${tas.isi.map((b, i) => barisBarang(b, i)).join('')}</ul>`;
   $('#tas-bawah').hidden = kosong;
-  $('#tas-total').textContent = rp(tas.subtotal);
+  putar('tas', $('#tas-total'), tas.subtotal);
   $('#tas-ongkir').textContent = kurang > 0 ? `Kurang ${rp(kurang)} lagi buat gratis ongkir` : 'Kamu dapat gratis ongkir';
 }
-const bukaTas = () => { const d = $('#tas'); if (!d.open) d.showModal(); };
+const bukaTas = () => {
+  const d = $('#tas');
+  if (d.open) return;
+  d.showModal();
+  if (!tenang) gsap.from('#tas-isi .baris, #tas-bawah > *', { x: 36, autoAlpha: 0, duration: 0.45, stagger: 0.05, delay: 0.08, clearProps: 'all' });
+};
+/* foto produk terbang ke tombol Tas, lalu laci kebuka */
+function terbangKeTas(img) {
+  const tujuan = $('#header .tombol-tas'), a = img.getBoundingClientRect(), b = tujuan.getBoundingClientRect();
+  const kelihatan = a.bottom > 80 && a.top < innerHeight;
+  if (tenang || !kelihatan) return bukaTas();
+  const lebar = Math.min(a.width, 220), tinggi = lebar * 1.25;
+  const k = Object.assign(document.createElement('img'), { src: img.currentSrc || img.src, alt: '', className: 'terbang' });
+  Object.assign(k.style, { width: lebar + 'px', height: tinggi + 'px' });
+  document.body.append(k);
+  const x = a.left + (a.width - lebar) / 2, y = Math.max(70, Math.min(a.top + (a.height - tinggi) / 2, innerHeight - tinggi - 20));
+  gsap.timeline({ onComplete: () => k.remove() })
+    .fromTo(k, { x, y, scale: 0.94, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.14 })
+    .to(k, { x: b.left + b.width / 2 - lebar / 2, duration: 0.46, ease: 'power2.inOut' }, 0.14)
+    .to(k, { y: b.top + b.height / 2 - tinggi / 2, scale: 0.1, rotation: 10, duration: 0.46, ease: 'power3.inOut' }, 0.14)
+    .to(k, { autoAlpha: 0, duration: 0.08 }, 0.54)
+    .fromTo('#header .hitung', { scale: 1.7 }, { scale: 1, duration: 0.5, ease: 'back.out(2.5)', clearProps: 'all', immediateRender: false }, 0.56)
+    .call(bukaTas, null, 0.72);
+}
 const tutupTas = () => {
   const d = $('#tas');
   if (!d.open || d.classList.contains('tutup')) return;
@@ -103,6 +136,14 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-tutup-tas]') || e.target.id === 'tas') tutupTas();
 });
 $('#tas').addEventListener('cancel', (e) => { e.preventDefault(); tutupTas(); });
+
+/* foto kartu yang diklik menyambung ke foto di halaman produk */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.kartu-link');
+  if (!a) return;
+  $$('.kartu-foto').forEach((f) => { f.style.viewTransitionName = ''; });
+  $('.kartu-foto', a).style.viewTransitionName = 'foto-produk';
+});
 
 /* ---------- gerak ---------- */
 function munculkan(selektor) {

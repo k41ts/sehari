@@ -38,3 +38,6 @@ const BAYAR = [
   { id: 'cod', nama: 'Bayar di tempat', ket: 'Tunai ke kurir', lanjut: 'Siapkan uang tunai saat paket datang.' },
 ];
 const BEBAS_ONGKIR = 500000;
+/* false: form checkout boleh diisi apa saja, termasuk dikosongkan (buat tester).
+   Ganti ke true kalau nama, email, nomor, dan alamat sudah harus dicek. */
+const WAJIB_ISI = false;
