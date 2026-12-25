@@ -1,4 +1,3 @@
-gsap.registerPlugin(Flip);
 const rak = $('#rak');
 const KATEGORI = ['Semua', ...new Set(PRODUK.map((p) => p.kategori))];
 const dariUrl = () => { const k = new URLSearchParams(location.search).get('k'); return KATEGORI.includes(k) ? k : 'Semua'; };
@@ -7,7 +6,6 @@ rak.innerHTML = PRODUK.map((p) => kartu(p)).join('');
 const semua = $$('.kartu', rak);
 
 function susun(gerak) {
-  const awal = gerak && !tenang ? Flip.getState(semua) : null;
   const daftar = PRODUK.filter((p) => kategori === 'Semua' || p.kategori === kategori);
   const urut = $('#urut').value;
   if (urut) daftar.sort((a, b) => (urut === 'murah' ? a.harga - b.harga : b.harga - a.harga));
@@ -23,9 +21,19 @@ function susun(gerak) {
   $('#judul').textContent = kategori; document.title = `${kategori} | sehari`;
   $('#banyak').textContent = `${daftar.length} produk`;
   $$('#header [data-k]').forEach((a) => (a.dataset.k === kategori ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  const aktif = $('#header [aria-current]'), nav = $('#header nav');
-  nav.scrollTo({ left: aktif.offsetLeft - nav.offsetLeft - 16, behavior: awal ? 'smooth' : 'auto' });
-  if (awal) Flip.from(awal, { duration: 0.5, ease: 'power3.inOut', absolute: true, onEnter: (e) => gsap.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.35 }), onComplete: () => gsap.set(semua, { clearProps: 'all' }) });
+  geserNav(gerak && !tenang);
+  masuk(gerak ? 10 : 20);
+}
+/* versi HP: kategori aktif digeser ke tepi kiri */
+function geserNav(halus) {
+  const nav = $('#header nav');
+  nav.scrollTo({ left: $('[aria-current]', nav).offsetLeft - nav.offsetLeft - 16, behavior: halus ? 'smooth' : 'instant' });
+}
+/* kartu muncul di tempatnya. Kalau diklik lagi sebelum selesai, yang lama dibuang dulu */
+function masuk(y) {
+  if (tenang) return;
+  gsap.killTweensOf(semua); gsap.set(semua, { clearProps: 'transform,opacity' });
+  gsap.fromTo($$('.kartu:not([hidden])', rak).slice(0, 8), { y, opacity: 0.3 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.02, clearProps: 'transform,opacity' });
 }
 /* di halaman ini menu atas menyaring langsung, tanpa muat ulang */
 $('#header nav').addEventListener('click', (e) => {
@@ -40,4 +48,5 @@ $('#header nav').addEventListener('click', (e) => {
 addEventListener('popstate', () => { kategori = dariUrl(); susun(false); });
 $('#urut').addEventListener('change', () => susun(true));
 susun(false);
-if (!tenang) gsap.from(semua.filter((k) => !k.hidden).slice(0, 8), { y: 20, autoAlpha: 0, stagger: 0.04, clearProps: 'all' });
+/* lebar huruf baru pasti setelah font termuat */
+document.fonts.ready.then(() => geserNav(false));

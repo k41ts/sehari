@@ -1,4 +1,4 @@
-@font-face { font-family: "Instrument Sans"; src: url(../assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(../assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
 :root {
   --putih: #fff; --abu: #f2f2f1; --garis: #dcdcda; --redup: #63635f; --hitam: #161615; --merah: #c2281d;
   --font: "Instrument Sans", system-ui, sans-serif;
@@ -23,7 +23,7 @@ a { color: inherit; text-decoration: none; } button { font: inherit; color: inhe
 #header { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 4rem; padding-inline: var(--tepi); background: var(--putih); }
 .logo { font-size: 1.625rem; font-weight: 700; letter-spacing: -.05em; line-height: 1; justify-self: start; }
 #header nav { display: flex; gap: 1.75rem; font-weight: 500; } #header nav a { padding-block: .6rem; } #header [aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
-.tombol-menu, .urutan, br.hp { display: none; } .tombol-tas { justify-self: end; display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-weight: 500; } .hitung { min-width: 1.35rem; height: 1.35rem; padding-inline: .3rem; border-radius: 99px; background: var(--hitam); color: var(--putih); font-size: .8125rem; line-height: 1.35rem; text-align: center; }
+.tombol-menu, .urutan { display: none; } .tombol-tas { justify-self: end; display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-weight: 500; } .hitung { min-width: 1.35rem; height: 1.35rem; padding-inline: .3rem; border-radius: 99px; background: var(--hitam); color: var(--putih); font-size: .8125rem; line-height: 1.35rem; text-align: center; }
 
 .kepala { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: var(--jarak) var(--tepi) 1.25rem; } .tautan { padding-block: .65rem; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; white-space: nowrap; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem var(--sela); padding-inline: var(--tepi); }
@@ -33,9 +33,15 @@ a { color: inherit; text-decoration: none; } button { font: inherit; color: inhe
 
 /* beranda */
 .hero { position: relative; height: calc(100svh - 4rem); min-height: 32rem; max-height: 62rem; overflow: hidden; background: #e6e3e3; } .hero picture, .hero img { display: block; width: 100%; height: 100%; } .hero img { object-position: 72% 0; }
-.hero-teks { position: absolute; left: clamp(var(--tepi), 8vw, 10rem); top: 50%; transform: translateY(-50%); max-width: 46rem; } .hero h1 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 5.5rem); line-height: 1.02; letter-spacing: -.035em; } .hero h1 span { display: block; } .hero p { margin: 1rem 0 1.5rem; font-size: 1.125rem; }
+.hero-teks { position: absolute; left: clamp(var(--tepi), 8vw, 10rem); top: 50%; transform: translateY(-50%); max-width: 46rem; } .hero h1 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 5.5rem); line-height: 1.02; letter-spacing: -.035em; } .hero h1 { white-space: nowrap; } .baris-judul { display: inline-block; overflow: hidden; vertical-align: top; padding-block: .12em .24em; margin-block: -.12em -.24em; } .baris-judul:first-child { display: block; } .baris-judul > span { display: block; } .hero p { margin: 1rem 0 1.5rem; font-size: 1.125rem; }
 .setelan { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--jarak); background: var(--abu); } .setelan-foto { overflow: hidden; aspect-ratio: 4 / 5; } .setelan-isi { align-self: center; padding: 3rem clamp(1.25rem, 5vw, 5rem); } .setelan-isi p { margin-top: .75rem; } .setelan-produk { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sela); max-width: 32rem; margin-top: 2rem; } .setelan .kartu-link { grid-template-columns: 1fr; } .setelan .kartu-warna { grid-row: auto; }
 .lebar { position: relative; height: min(88svh, 60vw); margin-top: var(--jarak); overflow: hidden; } .lebar img { height: 112%; } .lebar-teks { position: absolute; left: var(--tepi); bottom: clamp(1.75rem, 4vw, 3.5rem); max-width: 22rem; } .lebar h2 { margin-bottom: 1.25rem; font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .baris-judul > span { animation: judul-naik .9s var(--keluar) .1s backwards; } .baris-judul + .baris-judul > span { animation-delay: .18s; }
+  #hero-foto { animation: foto-mengendur 1.4s var(--keluar) backwards; } .hero p, .hero .tombol { animation: muncul .6s var(--keluar) .4s backwards; } .hero .tombol { animation-delay: .48s; }
+}
+@keyframes judul-naik { from { transform: translateY(115%); } } @keyframes foto-mengendur { from { transform: scale(1.05); } } @keyframes muncul { from { opacity: 0; transform: translateY(12px); } }
 
 /* koleksi */
 .kepala-koleksi { padding-bottom: .5rem; padding-top: clamp(1.75rem, 3.5vw, 3rem); } .kepala-koleksi h1 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem); }
@@ -75,14 +81,14 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } legend { padding: 0
 .tirai { position: fixed; inset: 0; z-index: 80; display: grid; place-content: center; justify-items: center; gap: 1.75rem; background: var(--hitam); color: var(--putih); } .tirai svg { width: min(34vw, 9rem); fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .tirai circle { transform: rotate(-90deg); transform-origin: center; } .tirai :is(circle, path) { stroke-dasharray: 1; } .tirai p { overflow: hidden; font-size: clamp(2.25rem, 10.5vw, 4.5rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.15; } .tirai p span { display: block; }
 .ukuran span { transition: background-color .15s ease, color .15s ease, transform .16s var(--keluar); } .ukuran label:active span, .qty button:active, .kartu-link:active .kartu-foto { transform: scale(.96); } .kartu-foto { transition: transform .2s var(--keluar); }
 @supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } details::details-content { height: 0; overflow: clip; transition: height .3s var(--keluar), content-visibility .3s allow-discrete; } details[open]::details-content { height: auto; } }
-@media (prefers-reduced-motion: no-preference) { ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: var(--keluar); } .galeri li:first-child { view-transition-name: foto-produk; } }
+@media (prefers-reduced-motion: no-preference) { ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: var(--keluar); } }
 
 .menu { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0 var(--tepi) max(1.5rem, env(safe-area-inset-bottom)); border: 0; background: var(--hitam); color: var(--putih); } .menu[open] { display: flex; flex-direction: column; } .menu :focus-visible { outline-color: var(--putih); }
 .menu-atas { display: flex; justify-content: space-between; align-items: center; height: 3.75rem; } .menu-atas button { min-height: 2.75rem; font-weight: 500; } .menu ul { margin-block: auto; } .menu li { overflow: hidden; } .menu li a { display: flex; justify-content: space-between; align-items: baseline; padding-block: .06em; font-size: min(19vw, 14svh); font-weight: 600; line-height: 1.08; letter-spacing: -.05em; } .menu small { font-size: 1.125rem; font-weight: 500; letter-spacing: 0; } .menu > p { color: #bdbdb9; }
 
 /* tablet dan HP */
 @media (max-width: 56rem) {
-  br.hp { display: inline; } h2 { font-size: clamp(2.25rem, 10.5vw, 4rem); letter-spacing: -.045em; line-height: .98; } .laci h2 { font-size: 1.75rem; } .kepala { padding-block: 4.5rem 1.5rem; align-items: end; } .tautan { padding-block: .65rem; margin-bottom: -.35rem; }
+  .hero h1 { display: flex; flex-direction: column; } .baris-judul:nth-child(3) > span { animation-delay: .26s; } h2 { font-size: clamp(2.25rem, 10.5vw, 4rem); letter-spacing: -.045em; line-height: .98; } .laci h2 { font-size: 1.75rem; } .kepala { padding-block: 4.5rem 1.5rem; align-items: end; } .tautan { padding-block: .65rem; margin-bottom: -.35rem; }
   #header { grid-template-columns: 1fr auto auto; gap: 0 1.25rem; height: 3.75rem; transition: background-color .25s ease; } #header nav { display: none; } .tombol-menu { display: block; min-height: 2.75rem; font-weight: 500; }
   .tembus #header { position: fixed; inset: 0 0 auto; } .tembus #header:not(.turun) { background: transparent; }
 

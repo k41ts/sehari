@@ -96,12 +96,6 @@ const tutupTas = () => {
 };
 
 /* ---------- header, footer, laci ---------- */
-const menu = [['koleksi.html', 'Semua'], ['koleksi.html?k=Kaos', 'Kaos'], ['koleksi.html?k=Sweater', 'Sweater'], ['koleksi.html?k=Bawahan', 'Bawahan']];
-$('#header').innerHTML = `<a class="lewati" href="#isi">Langsung ke isi</a>
-  <a class="logo" href="index.html">sehari</a>
-  <nav aria-label="Kategori">${menu.map(([h, t]) => `<a href="${h}" data-k="${t}">${t}</a>`).join('')}</nav>
-  <button class="tombol-menu" type="button" data-buka-menu>Menu</button>
-  <button class="tombol-tas" type="button" data-buka-tas>Tas<span class="hitung" data-jumlah hidden>0</span></button>`;
 $('#footer').innerHTML = `<div class="footer-grid">
     <div><a class="logo" href="index.html">sehari</a><p>Baju santai buat dipakai tiap hari.</p></div>
     <ul>${menu.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
@@ -136,14 +130,6 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-tutup-tas]') || e.target.id === 'tas') tutupTas();
 });
 $('#tas').addEventListener('cancel', (e) => { e.preventDefault(); tutupTas(); });
-
-/* foto kartu yang diklik menyambung ke foto di halaman produk */
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('.kartu-link');
-  if (!a) return;
-  $$('.kartu-foto').forEach((f) => { f.style.viewTransitionName = ''; });
-  $('.kartu-foto', a).style.viewTransitionName = 'foto-produk';
-});
 
 /* ---------- gerak ---------- */
 function munculkan(selektor) {
