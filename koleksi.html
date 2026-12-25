@@ -10,7 +10,11 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="hal-koleksi">
-<header id="header"></header><script src="js/header.js"></script>
+<header id="header"><a class="lewati" href="#isi">Langsung ke isi</a>
+  <a class="logo" href="index.html">sehari</a>
+  <nav aria-label="Kategori"><a href="koleksi.html" data-k="Semua">Semua</a><a href="koleksi.html?k=Kaos" data-k="Kaos">Kaos</a><a href="koleksi.html?k=Sweater" data-k="Sweater">Sweater</a><a href="koleksi.html?k=Bawahan" data-k="Bawahan">Bawahan</a></nav>
+  <button class="tombol-menu" type="button" data-buka-menu>Menu</button>
+  <button class="tombol-tas" type="button" data-buka-tas>Tas<span class="hitung" data-jumlah hidden>0</span></button></header>
 <main id="isi">
 <div class="kepala kepala-koleksi"><h1 id="judul">Semua</h1></div>
 <div class="saring"><p class="redup" id="banyak" aria-live="polite"></p><select id="urut" aria-label="Urutkan"><option value="">Terbaru</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option></select></div>

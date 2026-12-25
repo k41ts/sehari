@@ -96,6 +96,7 @@ const tutupTas = () => {
 };
 
 /* ---------- header, footer, laci ---------- */
+const menu = [['koleksi.html', 'Semua'], ['koleksi.html?k=Kaos', 'Kaos'], ['koleksi.html?k=Sweater', 'Sweater'], ['koleksi.html?k=Bawahan', 'Bawahan']];
 $('#footer').innerHTML = `<div class="footer-grid">
     <div><a class="logo" href="index.html">sehari</a><p>Baju santai buat dipakai tiap hari.</p></div>
     <ul>${menu.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
