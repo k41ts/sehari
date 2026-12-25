@@ -67,6 +67,7 @@ const menu = [['koleksi.html', 'Semua'], ['koleksi.html?k=Kaos', 'Kaos'], ['kole
 $('#header').innerHTML = `<a class="lewati" href="#isi">Langsung ke isi</a>
   <a class="logo" href="index.html">sehari</a>
   <nav aria-label="Kategori">${menu.map(([h, t]) => `<a href="${h}" data-k="${t}">${t}</a>`).join('')}</nav>
+  <button class="tombol-menu" type="button" data-buka-menu>Menu</button>
   <button class="tombol-tas" type="button" data-buka-tas>Tas<span class="hitung" data-jumlah hidden>0</span></button>`;
 $('#footer').innerHTML = `<div class="footer-grid">
     <div><a class="logo" href="index.html">sehari</a><p>Baju santai buat dipakai tiap hari.</p></div>
@@ -77,7 +78,15 @@ document.body.insertAdjacentHTML('beforeend', `<dialog id="tas" class="laci" ari
   <header><h2 id="tas-judul">Tas kamu</h2><button type="button" data-tutup-tas>Tutup</button></header>
   <div id="tas-isi"></div>
   <footer id="tas-bawah"><p class="dua"><span>Subtotal</span><strong id="tas-total"></strong></p><p class="redup" id="tas-ongkir"></p><a class="tombol penuh" href="checkout.html">Checkout</a></footer></div></dialog>`);
+document.body.insertAdjacentHTML('beforeend', `<dialog id="menu" class="menu" aria-label="Menu"><div class="menu-atas"><a class="logo" href="index.html">sehari</a><button type="button" data-tutup-menu>Tutup</button></div>
+  <ul>${menu.map(([h, t]) => `<li><a href="${h}">${t}<small>${t === 'Semua' ? PRODUK.length : PRODUK.filter((p) => p.kategori === t).length}</small></a></li>`).join('')}</ul>
+  <p>Gratis ongkir mulai ${rp(BEBAS_ONGKIR)}</p></dialog>`);
 gambarTas();
+
+/* di beranda versi HP, header menumpang di atas foto sampai di-scroll */
+const cekAtas = () => $('#header').classList.toggle('turun', scrollY > 24);
+addEventListener('scroll', cekAtas, { passive: true }); cekAtas();
+matchMedia('(min-width: 56.01rem)').addEventListener('change', () => $('#menu').close());
 
 document.addEventListener('click', (e) => {
   const q = e.target.closest('[data-qty]');
@@ -86,6 +95,11 @@ document.addEventListener('click', (e) => {
     ($(`${wadah} [data-qty="${i},${d}"]:enabled`) || $(`${wadah} button, ${wadah} a.tombol`))?.focus();
   }
   if (e.target.closest('[data-buka-tas]')) bukaTas();
+  if (e.target.closest('[data-buka-menu]')) {
+    $('#menu').showModal();
+    if (!tenang) gsap.from('#menu li a', { yPercent: 105, duration: 0.6, stagger: 0.05, ease: 'expo.out', clearProps: 'all' });
+  }
+  if (e.target.closest('[data-tutup-menu]')) $('#menu').close();
   if (e.target.closest('[data-tutup-tas]') || e.target.id === 'tas') tutupTas();
 });
 $('#tas').addEventListener('cancel', (e) => { e.preventDefault(); tutupTas(); });

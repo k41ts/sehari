@@ -7,6 +7,7 @@ const habis = (u) => (p.habis || []).includes(u);
 document.title = `${p.nama} ${p.warna} | sehari`;
 $('#produk').innerHTML = `<div class="produk">
   <ul class="galeri galeri-${Math.min(p.foto.length, 3)}" ${p.foto.length > 1 ? `tabindex="0" aria-label="Foto ${p.nama}"` : ''}>${p.foto.map((f, i) => `<li>${foto(f, i ? `${p.nama}, foto ${i + 1}` : `${p.nama} ${p.warna.toLowerCase()}`, '(min-width: 900px) 60vw, 100vw', i ? 'loading="lazy"' : 'fetchpriority="high"')}</li>`).join('')}</ul>
+  ${p.foto.length > 1 ? `<p class="urutan" aria-hidden="true">1/${p.foto.length}</p>` : ''}
   <div class="info"><h1>${p.nama}</h1><p class="info-harga">${rp(p.harga)}</p><p class="redup">${p.warna}</p><p class="info-ket">${p.ket}</p>
     <form id="beli" novalidate><fieldset><legend>Ukuran</legend><div class="ukuran">${p.ukuran.map((u) => `<label><input type="radio" name="ukuran" value="${u}" ${habis(u) ? 'disabled' : ''} ${p.ukuran.length === 1 ? 'checked' : ''} aria-label="${u}${habis(u) ? ', habis' : ''}"><span>${u}</span></label>`).join('')}</div></fieldset>
       <p class="galat" id="galat" role="alert" hidden>Pilih ukuran dulu ya.</p>
@@ -16,6 +17,7 @@ $('#produk').innerHTML = `<div class="produk">
     <details><summary>Pengiriman dan tukar ukuran</summary><p>Reguler 2–4 hari kerja. Gratis ongkir mulai ${rp(BEBAS_ONGKIR)}. Ukuran bisa ditukar dalam 14 hari selama label masih terpasang.</p></details>
   </div></div>
   <section aria-labelledby="j-lain"><div class="kepala"><h2 id="j-lain">Cocok dipakai bareng</h2></div><div class="grid">${lain.map((x) => kartu(x)).join('')}</div></section>`;
+$('.galeri').addEventListener('scroll', (e) => { $('.urutan').textContent = `${Math.round(e.target.scrollLeft / e.target.clientWidth) + 1}/${p.foto.length}`; }, { passive: true });
 const form = $('#beli');
 form.addEventListener('change', () => { $('#galat').hidden = true; });
 form.addEventListener('submit', (e) => {

@@ -1,7 +1,7 @@
-const isi = (sel, ids) => { $(sel).innerHTML = ids.map((id) => kartu(cari(id))).join(''); };
-isi('#baru', ['hoodie-mint', 'halfzip-hitam', 'boxy-abu', 'baggy-hitam', 'oversized-hitam', 'cargo-oker', 'washed-cokelat', 'boxy-putih']);
+const isi = (sel, ids, sizes) => { $(sel).innerHTML = ids.map((id) => kartu(cari(id), sizes)).join(''); };
+isi('#baru', ['hoodie-mint', 'halfzip-hitam', 'boxy-abu', 'baggy-hitam', 'oversized-hitam', 'cargo-oker', 'washed-cokelat', 'boxy-putih'], '(min-width: 900px) 25vw, 78vw');
 isi('#setelan', ['washed-abu', 'flare-biru']);
-isi('#bawahan', ['flare-biru', 'bahan-taupe', 'jogger-mint', 'wide-hitam']);
+isi('#bawahan', ['flare-biru', 'bahan-taupe', 'jogger-mint', 'wide-hitam'], '(min-width: 900px) 25vw, 100vw');
 
 if (!tenang) {
   gsap.registerPlugin(SplitText);
